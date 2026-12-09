@@ -8,11 +8,17 @@ SERVER="$(dirname "$HERE")"
 GAMES="$(dirname "$SERVER")"
 OUT="$1"
 mkdir -p "$OUT"
-rm -f "$OUT"/*.mrpack "$OUT"/*.zip "$OUT"/mods.json
+rm -f "$OUT"/*.mrpack "$OUT"/*.zip "$OUT"/mods.json "$OUT"/MODS.md
 VERSION="$(tr -d '[:space:]' < "$HERE/VERSION" 2>/dev/null || true)"
 VERSION="${VERSION:-1.0.0}"
-PACK="$OUT/Whiteout $VERSION.mrpack"
-/usr/bin/python3 "$HERE/build_mrpack.py" "$SERVER" "$HERE/client-only-mods" "$PACK" "$VERSION" "$OUT/mods.json" >/dev/null
+if [ -d "$HERE/christmas" ]; then
+  # 3.x: The Christmas Chronicles without quests + Whiteout's mods, as a CurseForge zip and a Modrinth pack
+  /usr/bin/python3 "$HERE/build_christmas_pack.py" "$SERVER" "$OUT" "$VERSION" >/dev/null
+  PACK="$OUT/Whiteout $VERSION.zip"
+else
+  PACK="$OUT/Whiteout $VERSION.mrpack"
+  /usr/bin/python3 "$HERE/build_mrpack.py" "$SERVER" "$HERE/client-only-mods" "$PACK" "$VERSION" "$OUT/mods.json" >/dev/null
+fi
 
 # Source: everything written for this setup, without passwords, tokens or player lists
 TMP="$(mktemp -d)"
@@ -22,7 +28,7 @@ mkdir -p "$R/discord-bot" "$R/whiteout-server/client-pack" "$R/whiteout-server/c
 cp "$GAMES"/discord-bot/{bot.js,package.json,package-lock.json,run.sh,README.md} "$R/discord-bot/"
 cp "$SERVER"/{README.md,start.sh,stop.sh,logs.sh,pregen-watch.sh} "$R/whiteout-server/"
 cp -R "$SERVER/whiteout-datapack" "$R/whiteout-server/"
-cp "$HERE"/{build_mrpack.py,package.sh,VERSION} "$R/whiteout-server/client-pack/"
+cp "$HERE"/{build_mrpack.py,build_christmas_pack.py,package.sh,VERSION} "$R/whiteout-server/client-pack/"
 cp "$SERVER/config/primalwinter.toml" "$R/whiteout-server/config/"
 if ls "$SERVER"/mods/legendarysurvivaloverhaul*.jar >/dev/null 2>&1; then
   cp "$SERVER/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml" "$R/whiteout-server/config/legendarysurvivaloverhaul/"
@@ -38,7 +44,7 @@ cat > "$R/README.md" <<'TXT'
   its Discord token from a file (see its README); no token is included here.
 - `whiteout-server/` - the Whiteout server's own pieces: the datapack (random spawns, starter kit, welcome), the tuned
   configs (Primal Winter, Chunky), start/stop scripts and the modpack builder.
-  The mods themselves come from Modrinth (list in its README).
+  The mods themselves come from CurseForge and Modrinth (MODS.md lists every file with its SHA-1).
 - `wake-proxy/` - one address for all the servers: routes each player by modpack and wakes sleeping servers.
 
 Passwords, tokens and player lists are left out.

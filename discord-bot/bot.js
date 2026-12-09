@@ -25,6 +25,7 @@ const WAKE_SECONDS = 120;
 const BOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_SH = path.join(GAMES, 'blizzard-server/client-pack/package.sh');
 const PACK_OUT = path.join(BOT_DIR, 'modpack-out');
+const REPO_URL = 'https://github.com/naosguildbot/whiteout-minecraft';
 
 const SERVERS = {
   whiteout: { name: 'Whiteout', folder: 'blizzard-server', rcon: 25578, screen: 'blizzard' },
@@ -209,10 +210,12 @@ let building = null;
 /** Builds the pack, mod list and source zip from the server's current mods. One build at a time. */
 function buildModpack() {
   building ??= new Promise((resolve, reject) => {
-    execFile('/bin/bash', [PACKAGE_SH, PACK_OUT], { timeout: 180000 }, (err, stdout, stderr) => {
+    execFile('/bin/bash', [PACKAGE_SH, PACK_OUT], { timeout: 600000 }, (err, stdout, stderr) => {
       if (err) return reject(new Error(String(stderr || err.message).trim().split('\n').pop()));
       const info = JSON.parse(fs.readFileSync(path.join(PACK_OUT, 'mods.json'), 'utf8'));
-      resolve({ pack: stdout.trim().split('\n').pop(), source: path.join(PACK_OUT, 'whiteout-source.zip'), info });
+      const files = [`Whiteout ${info.version}.zip`, `Whiteout ${info.version}.mrpack`, 'whiteout-source.zip']
+        .map((f) => path.join(PACK_OUT, f)).filter((f) => fs.existsSync(f));
+      resolve({ files, info });
     });
   }).finally(() => { building = null; });
   return building;
@@ -220,27 +223,25 @@ function buildModpack() {
 
 async function handleModpack(i) {
   await i.deferReply();
-  const { pack, source, info } = await buildModpack();
-  const link = (m) => (m.url ? `[${m.title}](${m.url})` : m.title);
-  const group = (side) => info.mods.filter((m) => m.side === side).map(link).join(', ');
+  const { files, info } = await buildModpack();
+  const v = info.version;
+  const jars = info.mods.filter((m) => m.folder === 'mods').length;
   const embed = new EmbedBuilder()
-    .setTitle(`Whiteout ${info.version}`)
+    .setTitle(`Whiteout ${v}`)
     .setColor(0xbfe6ff)
     .setDescription([
-      'Co-op survival in an endless blizzard. Forge 1.20.1.',
+      `The Christmas Chronicles (without the quests) in an endless blizzard full of wildlife. Forge 1.20.1, ${jars} mods.`,
       '',
-      '**Install:** download the `.mrpack` below, then in the Modrinth App: **+** → **Import from file**. '
-        + 'Join `vivo-lds.tun.ply.gg` (already in the multiplayer list). Not whitelisted yet? `/whitelist add`.',
+      `**CurseForge App:** download \`Whiteout ${v}.zip\`, then My Modpacks → **Create Custom Profile** → **Import** → pick the zip.`,
+      `**Modrinth App:** download \`Whiteout ${v}.mrpack\`, then **+** → **Import** → pick it.`,
+      'Give Minecraft at least 6 GB of memory (8 is better). Join `vivo-lds.tun.ply.gg` (already in the multiplayer list). '
+        + 'Not whitelisted yet? `/whitelist add`.',
       '',
-      `**Mods** (${info.mods.filter((m) => m.side === 'both').length}): ${group('both')}`,
-      '',
-      `**Client extras:** ${group('client')}`,
-      `**Server only** (you don't need these): ${group('server')}`,
-      '',
+      `**Every mod**, with its official CurseForge/Modrinth page and SHA-1 to check it: ${REPO_URL}/blob/main/MODS.md`,
       '`whiteout-source.zip` is the code behind the server: datapack, configs, this bot and the wake proxy.',
     ].join('\n').slice(0, 4096));
-  log(`${i.user.tag} /modpack -> ${path.basename(pack)}`);
-  return i.editReply({ embeds: [embed], files: [new AttachmentBuilder(pack), new AttachmentBuilder(source)] });
+  log(`${i.user.tag} /modpack -> Whiteout ${v}`);
+  return i.editReply({ embeds: [embed], files: files.map((f) => new AttachmentBuilder(f)) });
 }
 
 // Commands
