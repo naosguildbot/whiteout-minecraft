@@ -1,0 +1,4 @@
+node_modules/
+modpack-out/
+*.mrpack
+.rcon-password
