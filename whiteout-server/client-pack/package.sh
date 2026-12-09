@@ -8,7 +8,7 @@ SERVER="$(dirname "$HERE")"
 GAMES="$(dirname "$SERVER")"
 OUT="$1"
 mkdir -p "$OUT"
-rm -f "$OUT"/*.mrpack "$OUT"/*.zip "$OUT"/mods.json "$OUT"/MODS.md
+rm -f "$OUT"/*.mrpack "$OUT"/*.zip "$OUT"/mods.json "$OUT"/MODS.md "$OUT"/MODLIST.txt
 VERSION="$(tr -d '[:space:]' < "$HERE/VERSION" 2>/dev/null || true)"
 VERSION="${VERSION:-1.0.0}"
 if [ -d "$HERE/christmas" ]; then
@@ -28,7 +28,7 @@ mkdir -p "$R/discord-bot" "$R/whiteout-server/client-pack" "$R/whiteout-server/c
 cp "$GAMES"/discord-bot/{bot.js,package.json,package-lock.json,run.sh,README.md} "$R/discord-bot/"
 cp "$SERVER"/{README.md,start.sh,stop.sh,logs.sh,pregen-watch.sh} "$R/whiteout-server/"
 cp -R "$SERVER/whiteout-datapack" "$R/whiteout-server/"
-cp "$HERE"/{build_mrpack.py,build_christmas_pack.py,package.sh,VERSION} "$R/whiteout-server/client-pack/"
+cp "$HERE"/{build_mrpack.py,build_christmas_pack.py,make_instance.py,verify.py,package.sh,VERSION} "$R/whiteout-server/client-pack/"
 cp "$SERVER/config/primalwinter.toml" "$R/whiteout-server/config/"
 if ls "$SERVER"/mods/legendarysurvivaloverhaul*.jar >/dev/null 2>&1; then
   cp "$SERVER/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml" "$R/whiteout-server/config/legendarysurvivaloverhaul/"

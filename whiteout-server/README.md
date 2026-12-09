@@ -44,6 +44,10 @@ Sophisticated Backpacks" resource pack (left out).
   CurseForge's CDN.
 - `mods.json` / `MODS.md` - every file with side, SHA-1/SHA-512 and official pages. `client-pack/verify.py` checks
   an install against `mods.json`.
+- `MODLIST.txt` - every mod as plain text (`/modpack` attaches it).
+- `make_instance.py SERVER_DIR PACK_OUT_DIR DEST` builds a ready-to-copy game folder with every file (checked against
+  its SHA-1) + the pack's configs; the GitHub repo's `instance/` is made with it. Files over 95 MB (Cataclysm,
+  Christmas Background Music) are left out and linked to their official downloads, because of GitHub's 100 MB limit.
 - Neither pack contains jars (under 1 MB each). Left out of the overrides: the quest configs, the pack author's own
   JourneyMap map (227 MB), a 391 MB music resource pack, unpacked duplicate shaders.
 

@@ -153,6 +153,16 @@ for m in mods:
     lines.append(f"| {m['title'].replace('|', '/')} | `{m['file']}` | {side} | `{m['sha1']}` | {links} |")
 lines += ["", "Server only (players don't need these): " + ", ".join(f"`{s}`" for s in server_only), ""]
 (out / "MODS.md").write_text("\n".join(lines))
+
+txt = [f"Whiteout {version}: {len(mods)} files (Minecraft 1.20.1, Forge 47.4.10)", ""]
+for label, folder in (("Mods", "mods"), ("Resource packs", "resourcepacks"), ("Shader packs", "shaderpacks")):
+    items = [m for m in mods if m["folder"] == folder]
+    txt.append(f"{label} ({len(items)}):")
+    txt += [f"  {m['title']}  -  {m['file']}" + ("  (players only)" if m["side"] == "client" and folder == "mods" else "")
+            for m in items]
+    txt.append("")
+txt.append("Server only (players don't need these): " + ", ".join(server_only))
+(out / "MODLIST.txt").write_text("\n".join(txt) + "\n")
 print(f"{len(entries)} files ({sum(1 for e in entries if 'modrinth_file' in e)} downloaded from Modrinth in the .mrpack)")
 print(cf_zip, cf_zip.stat().st_size)
 print(mrpack, mrpack.stat().st_size)
