@@ -13,6 +13,7 @@ Slash commands in the **2DLarp SMP** Discord for the friends' Minecraft servers 
 | `/mc difficulty level [server]` | Manage Server | (the Zombie server's difficulty is locked by a mod) |
 | `/mc start` / `/mc stop [server]` | Manage Server | Stop saves first. Joining wakes a server anyway. |
 | `/mc console command [server]` | Administrator | Any server console command, e.g. `give Steve bread 5`, `time set day` |
+| `/modpack` | everyone | Posts the Whiteout modpack (`.mrpack`), its mod list with Modrinth links, and `whiteout-source.zip`. Built fresh each time by `~/games/blizzard-server/client-pack/package.sh` from the server's current mods, so a mod change shows up automatically (bump `client-pack/VERSION` too). |
 
 Replies are public, so everyone sees who whitelisted whom. Every action is logged to `~/Library/Logs/mc-discord.log`.
 A sleeping server is woken to apply a setting and goes back to sleep after 5 minutes with nobody on (the wake proxy

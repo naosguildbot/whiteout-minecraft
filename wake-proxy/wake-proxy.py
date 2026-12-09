@@ -3,7 +3,7 @@
 the servers asleep while nobody plays and wakes one when someone joins it.
 
 The playit tunnel for vivo-lds.tun.ply.gg delivers players to 127.0.0.1:25565, where this listens.
-  Whiteout 1.0.0 (blizzard)       ->  ~/games/blizzard-server on 127.0.0.1:25573
+  Whiteout 2.0.0 (blizzard)       ->  ~/games/blizzard-server on 127.0.0.1:25573
   Zombie Invade 100 Days 2.3-Fix  ->  ~/games/zombie-server on 127.0.0.1:25571
   AWR v3.8 (Alaskan Wilderness)   ->  ~/games/awr-server on 127.0.0.1:25570
   Minecraft 1.16.1                ->  ~/games/speedrun-server on 127.0.0.1:25572 (speedrun practice)
@@ -42,7 +42,7 @@ PROTOCOL_1_16_1 = 736
 PACK_MATCH = 0.75
 PROBE_TRANSACTION = 0x7A0B1E
 WRONG_PACK = ("Join with one of these modpacks:\n"
-              "Whiteout 1.0.0, for the endless blizzard\n"
+              "Whiteout 2.0.0, for the endless blizzard (/modpack in the 2DLarp SMP Discord)\n"
               "Zombie Invade 100 Days 2.3-Fix, for the zombie apocalypse\n"
               "Alaskan Wilderness Reimagined (AWR) v3.8, for the Alaskan wilderness\n"
               "or plain Minecraft 1.16.1, for speedrun practice")
@@ -158,10 +158,14 @@ async def client_mods(reader, writer):
 
 class Server:
     def __init__(self, key, name, short, color, folder, port, rcon_port, screen, protocol=PROTOCOL_1_20_1,
-                 version="1.20.1"):
+                 version="1.20.1", outdated=(), outdated_message=""):
         self.key = key
         self.name = name
         self.short = short  # for the server list when it has to share a line
+        # Mods only an old version of the pack has: a game with any of them is told to update instead of failing
+        # the server's own mod check with a confusing list
+        self.outdated = set(outdated)
+        self.outdated_message = outdated_message
         self.color = color
         self.folder = GAMES / folder
         self.address = ("127.0.0.1", port)
@@ -363,6 +367,10 @@ async def handle(reader, writer):
             log(f"{name} tried to join without one of the modpacks")
             await disconnect(writer, WRONG_PACK)
             return
+        if server.outdated & mods:
+            log(f"{name} tried to join {server.name} with an old version of its modpack")
+            await disconnect(writer, server.outdated_message)
+            return
         await server.join(reader, writer, first + login, name)
     except (OSError, asyncio.TimeoutError, asyncio.IncompleteReadError, ValueError, IndexError):
         pass
@@ -437,7 +445,10 @@ async def proxy(reader, writer, first, address):
 async def main():
     SERVERS.extend([
         # The first one of the modpack servers gets the server list's first line while nobody is on any of them
-        Server("blizzard", "Whiteout", "Whiteout", "white", "blizzard-server", 25573, 25578, "blizzard"),
+        Server("blizzard", "Whiteout", "Whiteout", "white", "blizzard-server", 25573, 25578, "blizzard",
+               outdated={"tacz", "legendarysurvivaloverhaul", "notreepunching", "hardcorerevival", "spartanweaponry"},
+               outdated_message="Your Whiteout modpack is out of date.\nGet Whiteout 2.0.0 with /modpack in the 2DLarp SMP "
+                                "Discord, import it in the Modrinth App and join again."),
         Server("zombie", "Zombie Apocalypse", "Zombie", "dark_red", "zombie-server", 25571, 25576, "zombie"),
         Server("awr", "Alaskan Wilderness", "Alaskan", "aqua", "awr-server", 25570, 25575, "awr"),
         Server("speedrun", "Speedrun Practice", "Speedrun", "gold", "speedrun-server", 25572, 25577, "speedrun",

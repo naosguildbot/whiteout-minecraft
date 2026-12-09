@@ -24,7 +24,11 @@ cp "$SERVER"/{README.md,start.sh,stop.sh,logs.sh,pregen-watch.sh} "$R/whiteout-s
 cp -R "$SERVER/whiteout-datapack" "$R/whiteout-server/"
 cp "$HERE"/{build_mrpack.py,package.sh,VERSION} "$R/whiteout-server/client-pack/"
 cp "$SERVER/config/primalwinter.toml" "$R/whiteout-server/config/"
-cp "$SERVER/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml" "$R/whiteout-server/config/legendarysurvivaloverhaul/"
+if ls "$SERVER"/mods/legendarysurvivaloverhaul*.jar >/dev/null 2>&1; then
+  cp "$SERVER/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml" "$R/whiteout-server/config/legendarysurvivaloverhaul/"
+else
+  rmdir "$R/whiteout-server/config/legendarysurvivaloverhaul"
+fi
 cp "$SERVER/config/chunky/config.json" "$R/whiteout-server/config/chunky/"
 cp "$GAMES"/wake-proxy/{wake-proxy.py,capture-modlist.py,README.md} "$R/wake-proxy/"
 cat > "$R/README.md" <<'TXT'
@@ -33,7 +37,7 @@ cat > "$R/README.md" <<'TXT'
 - `discord-bot/` - the 2DLarp SMP Discord bot (/whitelist, /mc, /modpack). `npm install`, then `node bot.js`. It reads
   its Discord token from a file (see its README); no token is included here.
 - `whiteout-server/` - the Whiteout server's own pieces: the datapack (random spawns, starter kit, welcome), the tuned
-  configs (Primal Winter, Legendary Survival Overhaul, Chunky), start/stop scripts and the modpack builder.
+  configs (Primal Winter, Chunky), start/stop scripts and the modpack builder.
   The mods themselves come from Modrinth (list in its README).
 - `wake-proxy/` - one address for all the servers: routes each player by modpack and wakes sleeping servers.
 

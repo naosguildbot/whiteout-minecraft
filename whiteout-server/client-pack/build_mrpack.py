@@ -51,7 +51,7 @@ def servers_dat(name, ip):
 
 
 index = {"formatVersion": 1, "game": "minecraft", "versionId": version_id, "name": "Whiteout",
-         "summary": "Co-op survival in an endless blizzard: cold, thirst, wildlife, guns, proximity voice.",
+         "summary": "Co-op survival in an endless blizzard full of wildlife, with proximity voice chat.",
          "files": files, "dependencies": {"minecraft": "1.20.1", "forge": "47.4.10"}}
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("modrinth.index.json", json.dumps(index, indent=1))
@@ -59,11 +59,13 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for p in missing:  # not on Modrinth: ship the jar itself
         z.write(p, f"overrides/mods/{p.name}")
     cfg = server / "config"
-    for rel in ["primalwinter.toml", "legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml"]:
-        z.write(cfg / rel, f"overrides/config/{rel}")
-    for j in sorted((cfg / "legendarysurvivaloverhaul" / "json").rglob("*")):
-        if j.is_file():
-            z.write(j, "overrides/config/" + str(j.relative_to(cfg)))
+    z.write(cfg / "primalwinter.toml", "overrides/config/primalwinter.toml")  # its fog/snow settings are client side
+    if any(p.name.startswith("legendarysurvivaloverhaul") for p, _ in jars):  # only while that mod is in the pack
+        z.write(cfg / "legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml",
+                "overrides/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml")
+        for j in sorted((cfg / "legendarysurvivaloverhaul" / "json").rglob("*")):
+            if j.is_file():
+                z.write(j, "overrides/config/" + str(j.relative_to(cfg)))
 
 if mods_json:
     project_ids = sorted({v["project_id"] for v in found.values()})
