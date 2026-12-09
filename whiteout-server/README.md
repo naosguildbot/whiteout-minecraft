@@ -86,3 +86,8 @@ Simple Voice Chat listens on 127.0.0.1:24455 (the zombie server has 24454, so bo
 every jar in `mods/` except the server-only ones, looked up on Modrinth by SHA-1 so the app downloads them, plus the
 client-only jars in `client-pack/client-only-mods/` and `config/primalwinter.toml` (its fog and snow settings are
 client side). A jar that isn't on Modrinth gets bundled instead.
+
+`client-pack/make-mods-zip.sh OUTDIR` (after `package.sh OUTDIR`) builds `Whiteout <VERSION> - all mods.zip`: every jar
+a player needs, `config/primalwinter.toml`, the `.mrpack` and `HOW TO INSTALL.txt`, for friends on CurseForge, Prism or
+the vanilla launcher. Too big for Discord (45 MB), so it's shared through Google Drive. The current build is in
+`client-pack/dist/`.
