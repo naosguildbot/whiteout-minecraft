@@ -9,8 +9,7 @@ History:
   creepers.
 - **3.0.0 (2026-12-09)**: a friend wanted The Christmas Chronicles (CurseForge, 312 mods) without its quests, and the
   user asked to merge it into Whiteout with a fresh world. Now: The Christmas Chronicles 1.4 minus FTB Quests / FTB
-  XMod Compat / Item Filters, plus Primal Winter, Open Parties and Claims, Terralith + Tectonic + Lithostitched and
-  Chunky. 251 jars on the server; players get 300 mods + 6 resource packs + 4 shader packs.
+  XMod Compat / Item Filters, plus Primal Winter, Open Parties and Claims, Terralith and Chunky. 249 jars on the server; players get 300 mods + 6 resource packs + 4 shader packs.
 
 ## Mods (3.0.0)
 
@@ -20,11 +19,14 @@ History:
   hand list of client-only mods: Controlling, Searchables, Catalogue, Better FPS Distance,
   Clean Swing, Clickable Advancements, Client Crafting, GPU memleak fix, Dynamic Lights, Memory Settings, Sound
   Physics, Ambient Environment, FancyMenu/Konkrete/Melody), plus Whiteout's own (Primal Winter, OPAC, Terralith,
-  Tectonic, Lithostitched, Chunky). Where both had a mod (Alex's Mobs, JEI, Voice Chat 2.6.9, ...) the pack's version
+  Chunky). Where both had a mod (Alex's Mobs, JEI, Voice Chat 2.6.9, ...) the pack's version
   is used so players' games match.
 - The 2.0.0 jars are in `old-mods/whiteout-2.0/`, its configs in `config-whiteout-2.0/`, its world in
   `world-whiteout-2.0/` (75% of the 16000 map generated; ErikTrollz's and AerialDad14's things are there).
 - Known harmless startup errors: ~40 broken recipes/tags inside the pack itself (optional items that don't exist).
+- Terrain: **Terralith only**. Tectonic (+ Lithostitched) was in the first 3.0.0 world but people had problems with
+  it, so on 2026-12-09 18:50 it was removed (jars in `old-mods/removed-tectonic/`) and the world started over (nobody
+  had joined it). JJThunder To The Max was considered: its world is 2096 blocks tall, too big to pre-generate on the T5.
 - Biomes: Terralith, Biomes We've Gone, Alex's Caves and vanilla all generate together (TerraBlender), and Primal
   Winter freezes all of them (`/weather` is disabled, villages are snowy).
 
@@ -55,12 +57,13 @@ Sophisticated Backpacks" resource pack (left out).
   - **No creepers:** `forge/biome_modifier/no_creepers.json` removes them from every overworld biome's spawns, and
     `tick.mcfunction` kills any that turn up anyway.
 - World border: 16000 × 16000 around 0 0, spawn 0 77 0, 50% of players asleep skips the night.
-- Pre-generation (Chunky): started 2026-12-09 17:47, **paused at 0.5%** at 17:58 because the Mac's internal disk was
-  full (339 MB free) and the 8 GB server pushed macOS into 6.7 GB of swap, which lives on that disk. Memory is now
-  `-Xms2G -Xmx6G` and `continueOnRestart` is off, so a woken server doesn't resume it. To resume once there's room:
-  `touch .keep-awake`, start the server, `chunky continue`, and `screen -dmS whiteout-pregen ./pregen-watch.sh`
-  (restarts the server if it dies before the map is done; deletes `.keep-awake` when finished). With 250 mods it
-  runs at roughly 10-70 chunks/s, so a full map is 1-2 days.
+- Pre-generation (Chunky): **not running**. The first 3.0.0 attempt (17:47) was paused at 0.5% because the Mac's
+  internal disk was full and the 8 GB server pushed macOS into 6.7 GB of swap, which lives on that disk. Memory is now
+  `-Xms2G -Xmx6G` and `continueOnRestart` is off. Until it runs, land generates as players explore (a bit of lag at
+  the edges). To pre-generate when the Mac has room and nobody needs it: `touch .keep-awake`, start the server, then
+  `chunky world minecraft:overworld`, `chunky worldborder`, `chunky start`, and
+  `screen -dmS whiteout-pregen ./pregen-watch.sh` (restarts the server if it dies before the map is done; deletes
+  `.keep-awake` when finished). Watch `sysctl vm.swapusage` and `df -h /` while it runs.
 - Normal difficulty, keepInventory off, PvP on.
 
 ## Running it
@@ -73,7 +76,7 @@ nobody on. Players with an older Whiteout pack get the proxy's "join with one of
 - RCON 127.0.0.1:25578, password in `.rcon-password`.
 - If the mods change: bump `client-pack/VERSION`, update `build_christmas_pack.py`, and refresh the wake proxy's lists
   (its README; capture from an offline copy). Its list for this server leaves out the server-only mods (Chunky,
-  Terralith, Tectonic, Lithostitched) on purpose.
+  Terralith) on purpose.
 
 ## Voice chat
 
