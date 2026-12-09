@@ -1,0 +1,145 @@
+[00:59:26] [Render thread/INFO] [JMLogger] JourneyMap log initialized.
+[00:59:26] [Render thread/INFO] [JourneymapClient] initialize ENTER
+[00:59:26] [Render thread/INFO] [ClientAPI] [ClientAPI] built with JourneyMap API 1.9-SNAPSHOT
+[00:59:26] [Render thread/INFO] [PluginHelper] Initializing plugins with Client API: journeymap.client.api.impl.ClientAPI
+[00:59:26] [Render thread/INFO] [PluginHelper] Initialized IClientPlugin: net.blay09.mods.waystones.compat.JourneyMapIntegration
+[00:59:27] [Render thread/INFO] [?] Version: JourneyMap 1.20.1-5.10.3, built with forge 1.20.1-47.2.30
+forge: 47.4.6
+Environment: os.name, os.arch, java.version, user.country, user.language=null, game language=en_us, locale=en_us
+Features: 
+	RadarPlayers : singleplayer = true , multiplayer = true
+	RadarAnimals : singleplayer = true , multiplayer = true
+	RadarMobs : singleplayer = true , multiplayer = true
+	RadarVillagers : singleplayer = true , multiplayer = true
+	MapTopo : singleplayer = true , multiplayer = true
+	MapSurface : singleplayer = true , multiplayer = true
+	MapCaves : singleplayer = true , multiplayer = true
+	MapBiome : singleplayer = true , multiplayer = true
+MiniMapProperties{state=Valid, file=journeymap.minimap.config, configVersion=5.10.3, zoomLevel=0, compassFontScale=1.0, terrainAlpha=100, showEntityNames=true, positionX=0.9, positionY=0.25, effectVertical=false, showPlayerHeading=true, sizePercent=25, playerDisplayScale=1.0, showDayNight=true, showPets=true, preferredMapType=day, showCompass=true, mobDisplay=jm.common.entity_display.dots, systemTimeRealFormat=HH:mm:ss, shape=jm.minimap.shape_circle, showSelf=true, selfDisplayScale=1.0, showGrid=false, reticleOrientation=jm.minimap.orientation.compass, gameTimeRealFormat=HH:mm:ss, effectTranslateX=-68, showWaypoints=true, minimapKeyMovementSpeed=0.001, showAnimals=false, infoSlotAlpha=0.7, effectTranslateY=0, showWaypointLabels=true, moveEffectIcons=true, position=jm.minimap.position_topright, fontScale=1.0, showPlayers=true, waypointIconScale=1.0, frameAlpha=100, effectReversed=false, backgroundAlpha=0.8, enabled=true, showVillagers=true, info2Label=jm.theme.labelsource.gametime, info3Label=jm.theme.labelsource.location, showMobs=false, waypointLabelScale=1.0, showReticle=false, orientation=jm.minimap.orientation.north, info4Label=jm.theme.labelsource.biome, locationFormat=xzyv, playerDisplay=jm.common.entity_display.dots, mobDisplayScale=1.0, showCaves=true, showMobHeading=true, locationFormatVerbose=true, info1Label=jm.theme.labelsource.blank}
+MiniMapProperties{state=Valid, file=journeymap.minimap2.config, configVersion=5.10.3, zoomLevel=0, compassFontScale=1.0, terrainAlpha=100, showEntityNames=true, positionX=0.9, positionY=0.25, effectVertical=false, showPlayerHeading=true, sizePercent=30, playerDisplayScale=1.0, showDayNight=true, showPets=true, preferredMapType=day, showCompass=true, mobDisplay=jm.common.entity_display.dots, systemTimeRealFormat=HH:mm:ss, shape=jm.minimap.shape_rectangle, showSelf=true, selfDisplayScale=1.0, showGrid=true, reticleOrientation=jm.minimap.orientation.compass, gameTimeRealFormat=HH:mm:ss, effectTranslateX=-128, showWaypoints=true, minimapKeyMovementSpeed=0.001, showAnimals=true, infoSlotAlpha=0.7, effectTranslateY=0, showWaypointLabels=true, moveEffectIcons=true, position=jm.minimap.position_topright, fontScale=1.0, showPlayers=true, waypointIconScale=1.0, frameAlpha=100, effectReversed=false, backgroundAlpha=0.8, enabled=true, showVillagers=true, info2Label=jm.theme.labelsource.gametime, info3Label=jm.theme.labelsource.location, showMobs=true, waypointLabelScale=1.0, showReticle=true, orientation=jm.minimap.orientation.north, info4Label=jm.theme.labelsource.biome, locationFormat=xzyv, playerDisplay=jm.common.entity_display.dots, mobDisplayScale=1.0, showCaves=true, showMobHeading=true, locationFormatVerbose=true, info1Label=jm.theme.labelsource.blank}
+FullMapProperties{state=Valid, file=journeymap.fullmap.config, configVersion=5.10.3, zoomLevel=1, showPlayers=true, waypointIconScale=1.0, showEntityNames=true, showPlayerHeading=true, showVillagers=true, showPlayerLoc=true, showKeys=true, playerDisplayScale=1.0, showMobs=false, showPets=true, waypointLabelScale=1.0, preferredMapType=day, mobDisplay=jm.common.entity_display.dots, showSelf=true, locationFormat=xzyv, playerDisplay=jm.common.entity_display.dots, mobDisplayScale=1.0, selfDisplayScale=1.0, showGrid=false, showMouseLoc=true, showWaypoints=true, showCaves=true, showAnimals=false, showMobHeading=true, showWaypointLabels=true, locationFormatVerbose=true, fontScale=1.0}
+WaypointProperties{state=Valid, file=journeymap.waypoint.config, configVersion=5.10.3, autoRemoveDeathpointDistance=2, dateFormat=MM-dd-yyyy, autoRemoveDeathpoints=false, fullscreenDoubleClickToCreate=true, managerDimensionFocus=false, minDistance=4, boldLabel=false, textureSmall=true, showDeathpointlabel=true, beaconEnabled=true, createDeathpoints=true, showName=true, disableStrikeThrough=false, maxDistance=0, autoHideLabel=true, autoRemoveTempWaypoints=2, teleportCommand=/tp {name} {x} {y} {z}, showStaticBeam=true, shaderBeacon=false, timeFormat=HH:mm:ss, showDeviationLabel=false, showDistance=true, showRotatingBeam=true, fontScale=2.0, showTexture=true, managerEnabled=true}
+WebMapProperties{state=Valid, file=journeymap.webmap.config, configVersion=5.10.3, port=8080, enabled=false}
+CoreProperties{state=Valid, file=journeymap.core.config, configVersion=5.10.3, verboseColorPalette=false, maxPlayersData=32, mapSurfaceAboveCaves=true, dataCachingEnabled=true, optionsManagerViewed=5.10.3, announceMod=false, colorPassive=#bbbbbb, mapBlendWater=false, renderDistanceSurfaceMax=0, seedId=false, radarVerticalDistance=16, mapBlendGrass=true, recordCacheStats=false, hideSneakingEntities=true, revealShape=jm.minimap.shape_circle, mapBiome=true, alwaysMapSurface=false, colorVillager=#88e188, mapPlants=false, colorPet=#0077ff, radarLateralDistance=64, mapBathymetry=false, mapCrops=true, maxMobsData=32, mapPlantShadows=false, alwaysMapCaves=false, checkUpdates=false, mapBlendFoliage=true, hideSpectators=false, mappingEnabled=true, colorPlayer=#ffffff, tileHighDisplayQuality=true, cacheVillagersData=2200, logLevel=INFO, maxVillagersData=32, mapWaterBiomeColors=false, maxAnimalsData=32, mapTransparency=true, caveBlackAsClear=false, tileRenderType=1, caveIgnoreGlass=true, mapTopography=true, renderDistanceCaveMax=0, mapAntialiasing=true, colorSelf=#0000ff, cachePlayersData=2000, cacheMobsData=3000, cachePlayerData=1000, splashViewed=5.10.3, colorHostile=#ff0000, cacheAnimalsData=3100, themeName=OceanMonument, mapCaveLighting=true, renderDelay=2, glErrorChecking=false, autoMapPoll=2000}
+[00:59:27] [Render thread/INFO] [JourneymapClient] initialize EXIT, elapsed count 1 avg 441,53ms
+[01:00:00] [Render thread/INFO] [JourneymapClient] Journeymap PostInit
+[01:00:00] [Render thread/INFO] [ThemeLoader] Preloaded theme textures: 73
+[01:00:00] [Render thread/INFO] [VersionCheck] Update check disabled in properties file.
+[01:00:00] [Render thread/INFO] [JourneymapClient] postInitialize EXIT, elapsed count 1 avg 308,78ms
+[01:00:31] [Server thread/INFO] [ForgeConfig] Loading JourneyMap Forge Configs
+[01:01:02] [Render thread/INFO] [ModBlockDelegate] Custom modded block handling enabled for create
+[01:01:02] [Render thread/INFO] [WaypointStore] Loaded 3 waypoints from C:\Users\diete\AppData\Roaming\.minecraft\versions\TheChristmasChronicles\journeymap\data\sp\New World\waypoints
+[01:01:02] [Render thread/INFO] [JourneymapClient] Mapping started in C:\Users\diete\AppData\Roaming\.minecraft\versions\TheChristmasChronicles\journeymap\data\sp\New World\overworld. Memory: 6848MB total, 1719MB free 
+[01:01:02] [Render thread/INFO] [WaypointGroupStore] Loaded WaypointGroups file C:\Users\diete\AppData\Roaming\.minecraft\versions\TheChristmasChronicles\journeymap\data\sp\New World\waypoints\waypoint_groups.json
+[01:01:02] [Render thread/INFO] [WaypointGroupStore] Created WaypointGroups file: C:\Users\diete\AppData\Roaming\.minecraft\versions\TheChristmasChronicles\journeymap\data\sp\New World\waypoints\waypoint_groups.json
+[01:01:02] [Render thread/WARN] [JMLogger] Can't get entityTexture for snowyspirit:textures/entity_icon/gingerbread_golem/gray.png
+[01:01:02] [Render thread/WARN] [JMLogger] tfms_best_of_all_worlds:textures/entities/broomstick_texture.png doesn't have /entity/ in path, so can't look for /entity_icon/
+[01:01:02] [Render thread/WARN] [JMLogger] Can't get entityTexture for snowyspirit:textures/entity_icon/gingerbread_golem/white.png
+[01:02:23] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/toucan/toucan_1.png
+[01:02:23] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/toucan/toucan_0.png
+[01:02:28] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/bird/robin.png
+[01:02:28] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/leaf_insect_1.png
+[01:02:28] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dragonfly.png
+[01:02:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/capuchin_monkey_0.png
+[01:02:43] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/butterfly/clouded_yellow.png
+[01:02:43] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/leafcutter_ant.png
+[01:02:43] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/leaf_insect_3.png
+[01:03:05] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/lizard/green.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/raccoon.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/seal/seal_brown_0.png
+[01:04:44] [Render thread/WARN] [JMLogger] tfms_best_of_all_worlds:textures/entities/peeper_texture.png doesn't have /entity/ in path, so can't look for /entity_icon/
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/tuna.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/jellyfish.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_herring.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_1.png
+[01:04:44] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/perch.png
+[01:05:19] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_yellow.png
+[01:05:29] [Render thread/WARN] [JMLogger] Can't get entityTexture for maidensmerrymaking:textures/entity_icon/colored_chicken.png
+[01:05:39] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_white.png
+[01:05:49] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/red_grouper.png
+[01:05:52] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_blue.png
+[01:05:52] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_0.png
+[01:06:45] [JM-task-3/WARN] [StatTimer] SurfaceRenderer.renderSurface was slow: 1308.7877 (Warning limit reached)
+[01:06:45] [JM-task-3/WARN] [StatTimer] SurfaceRenderer.renderSurface: Avg:     9,26ms, Min:     1,49ms, Max:    3035,06ms, Total:         92 sec, Count:     9990, Canceled:        0, Slow:       10
+[01:07:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_herring.png
+[01:07:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for maidensmerrymaking:textures/entity_icon/colored_chicken.png
+[01:07:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_white.png
+[01:07:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/jellyfish.png
+[01:07:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_1.png
+[01:07:58] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/tuna.png
+[01:07:58] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_2.png
+[01:08:13] [Render thread/WARN] [JMLogger] tfms_best_of_all_worlds:textures/entities/peeper_texture.png doesn't have /entity/ in path, so can't look for /entity_icon/
+[01:08:24] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/red_grouper.png
+[01:08:24] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_yellow.png
+[01:08:28] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_halibut.png
+[01:08:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/kangaroo.png
+[01:08:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/butterfly/cabbage_white.png
+[01:08:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/perch.png
+[01:08:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/minnow.png
+[01:08:32] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/bluegill.png
+[01:08:37] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/butterfly/monarch.png
+[01:08:37] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/gar.png
+[01:08:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/smallmouth_bass.png
+[01:08:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/brown_trout.png
+[01:08:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/carp.png
+[01:08:54] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/crow.png
+[01:09:00] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dragonfly.png
+[01:09:11] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/muskellunge.png
+[01:09:20] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_1.png
+[01:10:43] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_4.png
+[01:10:43] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_0.png
+[01:11:31] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_blue.png
+[01:11:35] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_2.png
+[01:11:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_herring.png
+[01:11:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for maidensmerrymaking:textures/entity_icon/colored_chicken.png
+[01:11:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_white.png
+[01:11:42] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_yellow.png
+[01:11:47] [Render thread/WARN] [JMLogger] tfms_best_of_all_worlds:textures/entities/peeper_texture.png doesn't have /entity/ in path, so can't look for /entity_icon/
+[01:12:23] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_halibut.png
+[01:12:35] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_blue.png
+[01:13:06] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/lobster_yellow.png
+[01:13:10] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/lobster_red.png
+[01:14:05] [Render thread/WARN] [JMLogger] Can't get entityTexture for ecologics:textures/entity_icon/penguin.png
+[01:14:11] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/red_grouper.png
+[01:14:14] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/jellyfish.png
+[01:14:28] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/tuna.png
+[01:14:31] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_4.png
+[01:14:31] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_2.png
+[01:14:45] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_0.png
+[01:14:54] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_1.png
+[01:15:04] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/seal/seal_brown_0.png
+[01:15:04] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_2.png
+[01:15:13] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/piranha.png
+[01:15:13] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/bluegill.png
+[01:15:13] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/perch.png
+[01:15:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/leaf_insect_1.png
+[01:15:29] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/seagull.png
+[01:15:29] [Render thread/WARN] [JMLogger] Can't get entityTexture for maidensmerrymaking:textures/entity_icon/colored_chicken.png
+[01:15:29] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/flying_fish_1.png
+[01:15:33] [Render thread/WARN] [JMLogger] Can't get entityTexture for ecologics:textures/entity_icon/penguin.png
+[01:15:33] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/seagull.png
+[01:15:33] [Render thread/WARN] [JMLogger] tfms_best_of_all_worlds:textures/entities/peeper_texture.png doesn't have /entity/ in path, so can't look for /entity_icon/
+[01:15:33] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/bird/robin.png
+[01:15:33] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/jellyfish.png
+[01:15:37] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/raccoon.png
+[01:15:37] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/red_grouper.png
+[01:15:41] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/crow.png
+[01:15:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for alexsmobs:textures/entity_icon/fly.png
+[01:15:51] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/firefly/firefly.png
+[01:15:57] [Render thread/WARN] [JMLogger] Can't get entityTexture for naturalist:textures/entity_icon/snail/brown.png
+[01:15:57] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/tuna.png
+[01:16:01] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/perch.png
+[01:16:01] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/brown_trout.png
+[01:16:01] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/dumbo_octopus_4.png
+[01:16:01] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_yellow.png
+[01:16:01] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_herring.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/gar.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/minnow.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/bluegill.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/carp.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for aquaculture:textures/entity_icon/fish/atlantic_halibut.png
+[01:16:17] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_white.png
+[01:16:22] [Render thread/WARN] [JMLogger] Can't get entityTexture for crittersandcompanions:textures/entity_icon/sea_bunny_blue.png
+[01:16:57] [Render thread/INFO] [JourneymapClient] Mapping halted in C:\Users\diete\AppData\Roaming\.minecraft\versions\TheChristmasChronicles\journeymap\data\mp\offline\minecraft:overworld
+[01:16:57] [JM-task-3/WARN] [TaskBatch] TaskBatch thread interrupted: journeymap.client.task.multi.MapPlayerTask$MapPlayerTaskBatch@1b9fb900
+[01:17:09] [Server thread/INFO] [ForgeConfig] Loading JourneyMap Forge Configs
