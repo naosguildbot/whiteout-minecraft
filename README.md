@@ -27,8 +27,7 @@ This repo is here so anyone can see exactly what's in the pack before installing
 - Removed: **FTB Quests**, and FTB XMod Compat and Item Filters, which only the quests use. The pack's quest book config
   is left out too.
 - Added: **Primal Winter** (every biome frozen, endless snow) and **Open Parties and Claims** (teams and land claims).
-  The server also runs Terralith, Tectonic (+ Lithostitched) for terrain and Chunky for pre-generating the map;
-  players don't need those.
+  The server also runs Terralith for terrain and Chunky for pre-generating the map; players don't need those.
 - Lionfish API 2.7 instead of the pack's version, which CurseForge no longer serves (L_Ender's Cataclysm needs 2.4 or
   newer). The "Immersive Interfaces - Sophisticated Backpacks" resource pack is left out for the same reason.
 - Left out of the download: the pack author's own JourneyMap map (227 MB) and a 391 MB Christmas music resource pack.

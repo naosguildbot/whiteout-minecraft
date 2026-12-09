@@ -315,4 +315,4 @@
 | YUNG's Extras | `YungsExtras-1.20-Forge-4.0.3.jar` | everyone | `4b2e632353a95c16a080c2e64c426480a139fbd6` | [CurseForge](https://www.curseforge.com/projects/480006) · [Modrinth](https://modrinth.com/mod/yungs-extras) |
 | Zombie Variants Overhaul | `zombie_variants-forge-1.0.3-1.20.1.jar` | everyone | `ba64531b1397aeeee4db6a601e0672e334516016` | [CurseForge](https://www.curseforge.com/projects/1299553) · [Modrinth](https://modrinth.com/mod/zombie-variants) |
 
-Server only (players don't need these): `Chunky-1.3.146.jar`, `Terralith_1.20.x_v2.5.4.jar`, `lithostitched-forge-1.20.1-1.4.12.jar`, `tectonic-3.0.17-forge-1.20.1.jar`
+Server only (players don't need these): `Chunky-1.3.146.jar`, `Terralith_1.20.x_v2.5.4.jar`
