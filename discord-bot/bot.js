@@ -230,7 +230,7 @@ async function handleModpack(i) {
     .setTitle(`Whiteout ${v}`)
     .setColor(0xbfe6ff)
     .setDescription([
-      `The Christmas Chronicles (without the quests) in an endless blizzard full of wildlife. Forge 1.20.1, ${jars} mods.`,
+      `The environmental side of The Christmas Chronicles (biomes, weather, seasons, wildlife, structures, monsters, Christmas decor) in an endless blizzard. Forge 1.20.1, ${jars} mods.`,
       '',
       `**CurseForge App:** download \`Whiteout ${v}.zip\`, then My Modpacks → **Create Custom Profile** → **Import** → pick the zip.`,
       `**Modrinth App:** download \`Whiteout ${v}.mrpack\`, then **+** → **Import** → pick it.`,

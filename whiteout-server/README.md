@@ -11,7 +11,16 @@ History:
   user asked to merge it into Whiteout with a fresh world. Now: The Christmas Chronicles 1.4 minus FTB Quests / FTB
   XMod Compat / Item Filters, plus Primal Winter, Open Parties and Claims, Terralith and Chunky. 249 jars on the server; players get 300 mods + 6 resource packs + 4 shader packs.
 
-## Mods (3.0.0)
+- **3.1.0 (2026-12-09 21:20)**: the user asked to keep only the environmental mods. Kept (147 player mods, 127 server
+  jars): weather/snow/seasons, terrain/biomes/trees, animals, ambience + shaders, and, by the user's choice,
+  structures/dungeons, monsters/bosses and Christmas decor/winter fun; plus voice chat, OPAC, JEI, AppleSkin,
+  performance mods and required libraries. Removed: Create, weapons/guns, furniture/building, storage, food, RPG,
+  MCA, Twilight Forest, Deeper and Darker, gameplay/UI extras, the Immersive Interfaces resource packs. The list is
+  `client-pack/christmas/keep.txt` (build_christmas_pack.py packs only those files). Curios API is in it because
+  L_Ender's Cataclysm crashes without it although it doesn't declare it. Removed jars: `old-mods/removed-3.1/`. The
+  world was restarted again (nobody had joined). The wake proxy tells 3.0.0 games to update (its `outdated` set).
+
+## Mods (3.0.0, before the 3.1.0 trim)
 
 - Every player file, with its official page and SHA-1: `~/games/discord-bot/modpack-out/MODS.md` (also the GitHub
   repo, https://github.com/naosguildbot/whiteout-minecraft).
