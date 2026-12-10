@@ -1,6 +1,6 @@
-# Whiteout 3.0.0: every file, to set up by hand
+# Whiteout 3.1.0: every file, to set up by hand
 
-This folder is a complete Minecraft game folder for Whiteout: 300 mods, 6 resource
+This folder is a complete Minecraft game folder for Whiteout: 147 mods, 3 resource
 packs, 4 shader packs, and the pack's configs. Every file is the official one from CurseForge or
 Modrinth ([MODS.md](../MODS.md) has each file's SHA-1 and official page).
 

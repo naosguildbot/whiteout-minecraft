@@ -3,7 +3,7 @@
 the servers asleep while nobody plays and wakes one when someone joins it.
 
 The playit tunnel for vivo-lds.tun.ply.gg delivers players to 127.0.0.1:25565, where this listens.
-  Whiteout 3.0.0 (blizzard)       ->  ~/games/blizzard-server on 127.0.0.1:25573
+  Whiteout 3.1.0 (blizzard)       ->  ~/games/blizzard-server on 127.0.0.1:25573
   Zombie Invade 100 Days 2.3-Fix  ->  ~/games/zombie-server on 127.0.0.1:25571
   AWR v3.8 (Alaskan Wilderness)   ->  ~/games/awr-server on 127.0.0.1:25570
   Minecraft 1.16.1                ->  ~/games/speedrun-server on 127.0.0.1:25572 (speedrun practice)
@@ -42,7 +42,7 @@ PROTOCOL_1_16_1 = 736
 PACK_MATCH = 0.75
 PROBE_TRANSACTION = 0x7A0B1E
 WRONG_PACK = ("Join with one of these modpacks:\n"
-              "Whiteout 3.0.0, the Christmas blizzard (/modpack in the 2DLarp SMP Discord)\n"
+              "Whiteout 3.1.0, the Christmas blizzard (/modpack in the 2DLarp SMP Discord)\n"
               "Zombie Invade 100 Days 2.3-Fix, for the zombie apocalypse\n"
               "Alaskan Wilderness Reimagined (AWR) v3.8, for the Alaskan wilderness\n"
               "or plain Minecraft 1.16.1, for speedrun practice")
@@ -446,8 +446,11 @@ async def main():
     SERVERS.extend([
         # The first one of the modpack servers gets the server list's first line while nobody is on any of them
         Server("blizzard", "Whiteout", "Whiteout", "white", "blizzard-server", 25573, 25578, "blizzard",
-               # 3.0.0 shares too few mods with 1.0/2.0 for old games to match it at all: they get WRONG_PACK instead
-               outdated=(), outdated_message=""),
+               # Mods only Whiteout 3.0.0 had (3.1.0 kept just the environmental ones). 1.0/2.0 games share too few
+               # mods to match at all and get WRONG_PACK instead.
+               outdated={"create", "twilightforest", "farmersdelight", "waystones", "sophisticatedcore", "journeymap", "mca"},
+               outdated_message="Your Whiteout modpack is out of date.\nGet Whiteout 3.1.0 with /modpack in the 2DLarp SMP "
+                                "Discord, import it and join again."),
         Server("zombie", "Zombie Apocalypse", "Zombie", "dark_red", "zombie-server", 25571, 25576, "zombie"),
         Server("awr", "Alaskan Wilderness", "Alaskan", "aqua", "awr-server", 25570, 25575, "awr"),
         Server("speedrun", "Speedrun Practice", "Speedrun", "gold", "speedrun-server", 25572, 25577, "speedrun",

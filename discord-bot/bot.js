@@ -213,7 +213,7 @@ function buildModpack() {
     execFile('/bin/bash', [PACKAGE_SH, PACK_OUT], { timeout: 600000 }, (err, stdout, stderr) => {
       if (err) return reject(new Error(String(stderr || err.message).trim().split('\n').pop()));
       const info = JSON.parse(fs.readFileSync(path.join(PACK_OUT, 'mods.json'), 'utf8'));
-      const files = [`Whiteout ${info.version}.zip`, `Whiteout ${info.version}.mrpack`, 'whiteout-source.zip']
+      const files = [`Whiteout ${info.version}.zip`, `Whiteout ${info.version}.mrpack`, 'MODLIST.txt', 'whiteout-source.zip']
         .map((f) => path.join(PACK_OUT, f)).filter((f) => fs.existsSync(f));
       resolve({ files, info });
     });
@@ -237,7 +237,9 @@ async function handleModpack(i) {
       'Give Minecraft at least 6 GB of memory (8 is better). Join `vivo-lds.tun.ply.gg` (already in the multiplayer list). '
         + 'Not whitelisted yet? `/whitelist add`.',
       '',
-      `**Every mod**, with its official CurseForge/Modrinth page and SHA-1 to check it: ${REPO_URL}/blob/main/MODS.md`,
+      '`MODLIST.txt` below lists every mod.',
+      `**Check them:** every file's official CurseForge/Modrinth page and SHA-1: ${REPO_URL}/blob/main/MODS.md`,
+      `**Set it up by hand:** the \`instance\` folder has every file, ready to copy into a Forge 1.20.1 game folder: ${REPO_URL}/tree/main/instance`,
       '`whiteout-source.zip` is the code behind the server: datapack, configs, this bot and the wake proxy.',
     ].join('\n').slice(0, 4096));
   log(`${i.user.tag} /modpack -> Whiteout ${v}`);

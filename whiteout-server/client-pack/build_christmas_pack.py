@@ -47,6 +47,18 @@ for f in manifest["files"]:
     entries.append({"projectID": pid, "fileID": fid, "path": files_dir / name})
 for a in ADD:
     entries.append({"projectID": a["projectID"], "fileID": a["fileID"], "path": a["jar"]})
+# keep.txt (3.1.0+): only these files stay in the pack
+keep_file = CH / "keep.txt"
+if keep_file.exists():
+    keep = {l.strip() for l in keep_file.read_text().splitlines() if l.strip() and not l.startswith("#")}
+    entries = [e for e in entries if e["path"].name in keep]
+    kept_names = {e["path"].name for e in entries}
+    if keep - kept_names:
+        sys.exit(f"keep.txt names files the pack doesn't have: {sorted(keep - kept_names)}")
+    # Settings folders of mods that are gone
+    gone = {"overrides/journeymap/": "journeymap-", "overrides/fancymenu_data/": "fancymenu_",
+            "overrides/immersive_library/": "minecraft-comes-alive", "overrides/defaultconfigs/": "ftb-library-"}
+    SKIP_OVERRIDES += tuple(pre for pre, jar in gone.items() if not any(n.startswith(jar) for n in kept_names))
 
 
 def api(path, body=None):
