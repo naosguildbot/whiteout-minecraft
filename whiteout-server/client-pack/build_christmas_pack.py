@@ -119,14 +119,27 @@ overrides = [i for i in src.infolist() if i.filename.startswith("overrides/") an
              and not i.filename.startswith(SKIP_OVERRIDES)]
 
 
+# Lighter shader fog (3.1.1). Complementary's "Special Cold/Dry Weather" turns snowfall in cold biomes into a whiteout,
+# and Primal Winter keeps every biome snowy and snowing, so players saw ~50 blocks. The fog distance at its maximum
+# roughly triples that and keeps the storm look. Iris/Oculus keeps a shader's settings in shaderpacks/<pack name>.txt;
+# Euphoria Patcher 1.7.8 makes the "+ EuphoriaPatches_1.7.8" packs at the first start.
+SHADERS = ("ComplementaryReimagined_r5.6.1 + EuphoriaPatches_1.7.8", "ComplementaryUnbound_r5.6.1 + EuphoriaPatches_1.7.8")
+SHADER_SETTINGS = "ATM_FOG_DISTANCE=300\n"
+
+
 def write_overrides(z):
     for i in overrides:
-        z.writestr(i.filename, src.read(i))
+        data = src.read(i)
+        if i.filename == "overrides/config/oculus.properties":  # the pack points at Euphoria 1.7.4; we ship 1.7.8
+            data = data.replace(b"EuphoriaPatches_1.7.4", b"EuphoriaPatches_1.7.8")
+        z.writestr(i.filename, data)
+    for pack in SHADERS:
+        z.writestr(f"overrides/shaderpacks/{pack}.txt", SHADER_SETTINGS)
     z.write(server / "config" / "primalwinter.toml", "overrides/config/primalwinter.toml")
     z.writestr("overrides/servers.dat", servers_dat("Whiteout", "vivo-lds.tun.ply.gg"))
 
 
-summary = "The Christmas Chronicles without quests, in an endless blizzard full of wildlife. Co-op, proximity voice."
+summary = "The environmental side of The Christmas Chronicles in an endless blizzard. Co-op, proximity voice."
 cf_manifest = {"minecraft": {"version": "1.20.1", "modLoaders": [{"id": "forge-47.4.10", "primary": True}]},
                "manifestType": "minecraftModpack", "manifestVersion": 1, "name": "Whiteout", "version": version,
                "author": "2DLarp SMP", "overrides": "overrides",
@@ -155,8 +168,8 @@ server_only = sorted(server_jars - {e["path"].name for e in entries})
 (out / "mods.json").write_text(json.dumps({"version": version, "mods": mods, "server_only": server_only}, indent=1))
 
 lines = [f"# Whiteout {version}: every file in the pack", "",
-         f"{len(mods)} files: The Christmas Chronicles 1.4 from CurseForge without FTB Quests, FTB XMod Compat and Item "
-         "Filters, plus Primal Winter and Open Parties and Claims. Each one is the official file: check the SHA-1 "
+         f"{len(mods)} files: the environmental mods of The Christmas Chronicles 1.4 from CurseForge (no quests), plus "
+         "Primal Winter and Open Parties and Claims. Each one is the official file: check the SHA-1 "
          "against the CurseForge or Modrinth page, or run `python3 verify.py <your instance folder>`.", "",
          "| Name | File | Side | SHA-1 | Official page |", "|---|---|---|---|---|"]
 for m in mods:

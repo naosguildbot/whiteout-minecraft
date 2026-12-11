@@ -1,4 +1,4 @@
-# Whiteout 3.1.0: every file, to set up by hand
+# Whiteout 3.1.1: every file, to set up by hand
 
 This folder is a complete Minecraft game folder for Whiteout: 147 mods, 3 resource
 packs, 4 shader packs, and the pack's configs. Every file is the official one from CurseForge or
@@ -14,9 +14,9 @@ Modrinth ([MODS.md](../MODS.md) has each file's SHA-1 and official page).
 2. Get this folder: on GitHub, **Code** → **Download ZIP**, unzip it, and open `instance`.
 3. **Download the 2 files below** (too big for GitHub) from their official pages into the folder named in
    the first column. Pick exactly the file named there; the SHA-1 lets you check it.
-4. Copy everything in this folder (`mods`, `resourcepacks`, `shaderpacks`, `config`, `defaultconfigs`, `fancymenu_data`,
-   `immersive_library`, `journeymap`, `servers.dat`, `options.txt`) into the profile's game folder (CurseForge: the
-   profile's ... menu → Open Folder; normal launcher: `.minecraft`). Remove any other mods from `mods` first.
+4. Copy everything in this folder (`config`, `mods`, `resourcepacks`, `shaderpacks`, `options.txt`, `servers.dat`) into the profile's game folder (CurseForge: the
+   profile's ... menu → Open Folder; Prism: Folder; normal launcher: `.minecraft`). Remove any other mods from `mods`
+   first.
    `options.txt` holds the pack's default settings; leave it out to keep your own keybinds and video settings.
 5. Give Minecraft at least 6 GB of memory (8 is better).
 6. Optional check: `python3 verify.py <the game folder>` (in the repo's top folder) confirms every file is the official

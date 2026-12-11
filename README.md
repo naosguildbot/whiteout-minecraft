@@ -1,4 +1,4 @@
-# Whiteout 3.1.0
+# Whiteout 3.1.1
 
 The friends' modded Minecraft server (1.20.1, Forge 47.4.10): the environmental side of **The Christmas Chronicles**
 (CurseForge) in a blizzard that never ends: biomes, weather, seasons, wildlife and ambience, plus its structures,
@@ -25,6 +25,9 @@ This repo is here so anyone can see exactly what's in the pack before installing
 
 ### What changed from The Christmas Chronicles 1.4
 
+- **3.1.1: lighter fog.** Same mods as 3.1.0. The Complementary shader's snowstorm fog starts much further away
+  (Atmospheric Fog Distance 300; it was a whiteout at ~50 blocks, because Primal Winter keeps every biome snowing) and
+  Primal Winter's own fog (seen with shaders off) is halved (0.05).
 - **3.1.0: only the environmental mods.** Kept: weather, snow and seasons; terrain, biomes and trees; animals and
   creatures; ambient sound and visuals (shaders included); structures and dungeons; monsters and bosses; Christmas
   decorations and winter fun; plus voice chat, teams/claims, JEI, AppleSkin, performance mods and the libraries those
@@ -40,14 +43,36 @@ This repo is here so anyone can see exactly what's in the pack before installing
 
 ## Install
 
-Give Minecraft at least 6 GB of memory.
+### CurseForge App (easiest)
 
-- **CurseForge App:** download [`packs/Whiteout 3.1.0.zip`](packs), then My Modpacks → **Create Custom Profile** →
-  **Import** → pick the zip.
-- **Modrinth App:** download [`packs/Whiteout 3.1.0.mrpack`](packs), then **+** → **Import** → pick it.
+1. Install the [CurseForge App](https://www.curseforge.com/download/app), open it and pick **Minecraft**.
+2. Download **[Whiteout 3.1.1.zip](https://github.com/naosguildbot/whiteout-minecraft/raw/main/packs/Whiteout%203.1.1.zip)** (or get it with `/modpack` in the 2DLarp SMP Discord). Don't unzip it.
+3. In CurseForge: **My Modpacks** → **Create Custom Profile** (top right) → click **Import** in that window → pick the
+   zip.
+4. Wait while it downloads the mods (a few minutes). They come straight from CurseForge.
+5. Memory: **Settings** (gear, bottom left) → **Minecraft** → **Allocated Memory** → 6 to 8 GB.
+6. Click **Play**. The first start takes a few minutes.
+7. **Multiplayer** → **Whiteout** is already in the list → **Join Server**.
 
-The server is already in the multiplayer list. Or get the same files with `/modpack` in the Discord. Coming from
-3.0.0? Install 3.1.0 as a new profile; the server turns 3.0.0 away with an "out of date" message.
+### Modrinth App
+
+Download **[Whiteout 3.1.1.mrpack](https://github.com/naosguildbot/whiteout-minecraft/raw/main/packs/Whiteout%203.1.1.mrpack)** → in the app click **+** (left bar) → **From file** → pick it.
+Memory: the instance's settings → **Java and memory** → 6 to 8 GB.
+
+### Before you join
+
+- Get whitelisted first: `/whitelist add` in the 2DLarp SMP Discord with your Minecraft name.
+- If nobody is on, the server wakes up when you join; that takes about 20 seconds. If it says it's waking up, join
+  again.
+- Already on 3.1.0? It still works, no need to reinstall. 3.1.1 only has lighter fog; to get it in 3.1.0 press **O** →
+  **Shader Pack Settings** → **Atmosphere** → **Fog** → **Atmospheric Fog Distance** → 300.
+- On 3.0.0 or older? Install this one as a new profile; the old one gets turned away.
+
+### If something goes wrong
+
+- Low FPS: press **K** to turn the shaders off.
+- Crashes while starting: give it 8 GB of memory.
+- Disconnected with a modpack message: you're on an old pack, install this one.
 
 ## Set it up by hand
 

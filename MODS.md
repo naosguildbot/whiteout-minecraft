@@ -1,6 +1,6 @@
-# Whiteout 3.1.0: every file in the pack
+# Whiteout 3.1.1: every file in the pack
 
-154 files: The Christmas Chronicles 1.4 from CurseForge without FTB Quests, FTB XMod Compat and Item Filters, plus Primal Winter and Open Parties and Claims. Each one is the official file: check the SHA-1 against the CurseForge or Modrinth page, or run `python3 verify.py <your instance folder>`.
+154 files: the environmental mods of The Christmas Chronicles 1.4 from CurseForge (no quests), plus Primal Winter and Open Parties and Claims. Each one is the official file: check the SHA-1 against the CurseForge or Modrinth page, or run `python3 verify.py <your instance folder>`.
 
 | Name | File | Side | SHA-1 | Official page |
 |---|---|---|---|---|

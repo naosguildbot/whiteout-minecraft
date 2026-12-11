@@ -1,4 +1,4 @@
-Whiteout 3.1.0: 154 files (Minecraft 1.20.1, Forge 47.4.10)
+Whiteout 3.1.1: 154 files (Minecraft 1.20.1, Forge 47.4.10)
 
 Mods (147):
   [EMF] Entity Model Features  -  entity_model_features_1.20.1-forge-3.0.7.jar  (players only)

@@ -70,7 +70,9 @@ Sophisticated Backpacks" resource pack (left out).
   - **No creepers:** `forge/biome_modifier/no_creepers.json` removes them from every overworld biome's spawns, and
     `tick.mcfunction` kills any that turn up anyway.
 - World border: 16000 × 16000 around 0 0, spawn 0 77 0, 50% of players asleep skips the night.
-- Pre-generation (Chunky): **not running**. The first 3.0.0 attempt (17:47) was paused at 0.5% because the Mac's
+- Pre-generation (Chunky): **running since 2026-12-09 21:31** for 3.1.0 (~22 chunks/s at the start, ~12 h).
+  `pregen-watch.sh` now also pauses Chunky and stops the server if the Mac's internal disk drops under 4 GB free
+  (see `logs/pregen-watch.log`). History: The first 3.0.0 attempt (17:47) was paused at 0.5% because the Mac's
   internal disk was full and the 8 GB server pushed macOS into 6.7 GB of swap, which lives on that disk. Memory is now
   `-Xms2G -Xmx6G` and `continueOnRestart` is off. Until it runs, land generates as players explore (a bit of lag at
   the edges). To pre-generate when the Mac has room and nobody needs it: `touch .keep-awake`, start the server, then
